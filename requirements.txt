@@ -1,0 +1,26 @@
+# ── Core (unchanged) ──────────────────────────────────────────────────────────
+Flask
+requests
+python-dotenv
+Werkzeug
+Pillow
+
+# ── Gemini SDK (replaces raw REST calls used by new modules) ──────────────────
+google-genai
+
+# ── ML: confidence model + SHAP XAI ─────────────────────────────────────────
+scikit-learn
+numpy
+pandas
+joblib
+shap
+
+# ── Scheduling (executive summaries) ─────────────────────────────────────────
+APScheduler
+
+# ── Emergency calls (optional: only required if TWILIO_* env vars are set) ───
+twilio
+
+# ── Instagram bot (optional: only required if running instagram_bot.py) ───────
+instagrapi
+openai
