@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadPulse AI - Smart City Road Incident Reporting</title>
+    
+    <!-- Leaflet.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    
+    <!-- Leaflet Heat Plugin CSS (implicit in plugin) -->
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🚗 RoadPulse AI</h1>
+                <div class="header-actions">
+                    <button id="reportBtn" class="btn btn-primary">Report Issue</button>
+                    <a href="/admin" class="btn btn-secondary">Admin</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Map Container -->
+            <div class="map-section">
+                <div class="map-container">
+                    <div id="map"></div>
+                    <div class="location-controls">
+                        <button id="geolocateBtn" class="location-btn" title="Use my location">
+                            📍
+                        </button>
+                        <button id="refreshBtn" class="location-btn" title="Refresh incidents">
+                            🔄
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="reportModal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" id="modalCloseBtn">&times;</button>
+            
+            <h2>Report a Road Incident</h2>
+            <p>Help us keep the city safe by reporting traffic issues, hazards, or infrastructure problems.</p>
+
+            <form id="reportForm">
+                <!-- Location Section -->
+                <div class="form-group">
+                    <label>📍 Location</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div>
+                            <label for="latitude">Latitude</label>
+                            <input type="number" id="latitude" name="latitude" step="0.0001" required readonly placeholder="Loading..." />
+                            <small>Fetched from your GPS</small>
+                        </div>
+                        <div>
+                            <label for="longitude">Longitude</label>
+                            <input type="number" id="longitude" name="longitude" step="0.0001" required readonly placeholder="Loading..." />
+                            <small>Accuracy: <span id="gpsAccuracy">--</span>m</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo Upload -->
+                <div class="form-group">
+                    <label>📸 Photo (Required)</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="photoInput" name="photo" accept="image/*" required />
+                        <label for="photoInput" class="file-input-label">
+                            <div>
+                                <div style="font-size: 32px; margin-bottom: 8px;">📷</div>
+                                <div>Click to upload or drag and drop</div>
+                                <small style="color: #95a5a6; margin-top: 8px;">PNG, JPG or WebP (max 10MB)</small>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="file-preview hidden" id="filePreview">
+                        <img id="previewImage" src="" alt="Preview" />
+                    </div>
+                </div>
+
+                <!-- Optional Note -->
+                <div class="form-group">
+                    <label for="note">📝 Additional Details (Optional)</label>
+                    <textarea id="note" name="note" rows="3" placeholder="Describe the issue, hazards, or relevant context..."></textarea>
+                    <small>Max 500 characters</small>
+                </div>
+
+                <!-- Submit Section -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px;">
+                    <button type="button" id="modalCancelBtn" class="btn btn-secondary btn-block">
+                        Cancel
+                    </button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+                        Submit Report
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="submittingState" class="hidden" style="text-align: center; padding: 20px;">
+                    <div class="spinner-large"></div>
+                    <p>Analyzing with AI...</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/report.js') }}"></script>
+</body>
+</html>

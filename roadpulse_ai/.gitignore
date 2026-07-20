@@ -1,0 +1,41 @@
+# Secrets & local env
+.env
+.env.local
+*.pem
+
+# Instagram session (contains auth cookies — never commit)
+sessions.json
+**/sessions.json
+instagram_session.json
+**/instagram_session.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Runtime data
+instance/
+uploads/
+*.db
+*.sqlite3
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+
+# ML artifacts
+ml/models/
+*.joblib
+*.pkl
+
+# Logs
+*.log
